@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+   <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - ROSE VITAL</title>
+    <link
+      rel="icon"
+      type="image/jpg"
+      href="{{ url_for('static', filename='image/lo.jpg') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <!--Header-->
+    <header class="header">
+      <div class="header-container">
+        <!-- Logo -->
+        <div class="logo">
+          <a href="{{ url_for('home') }}">
+            <img
+              src="{{ url_for('static', filename='image/lo.jpg') }}"
+              alt="ROSE VITAL Logo"
+              class="logo-img"
+            />ROSE VITAL</a
+          >
+        </div>
+
+        <nav class="nav-categories">
+          <ul>
+           <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('makeup') }}">Makeup</a></li>
+            <li><a href="{{ url_for('skincare') }}">Skincare</a></li>
+            <li><a href="{{ url_for('hair') }}">Hair</a></li>
+            <li><a href="{{ url_for('suncare') }}">Suncare</a></li>
+            <li><a href="{{ url_for('about') }}">About Us</a></li>
+{% if session.get('user_id') %}
+    <!-- User is logged in -->
+    {% if session.get('role') == 'admin' %}
+        <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+    {% else %}
+        <li><a href="{{ url_for('customer_dashboard') }}">Dashboard</a></li>
+    {% endif %}
+    <li><a href="{{ url_for('logout') }}">Logout</a></li>
+{% else %}
+    <!-- User is not logged in -->
+    <li><a href="{{ url_for('login') }}">Login</a></li>
+    <li><a href="{{ url_for('signup') }}">Sign Up</a></li>
+{% endif %}
+      </ul>
+    </nav>
+
+    <!-- Header Icons (Cart) -->
+    <div class="header-links">
+      <a href="{{ url_for('cart') }}">
+        <img src="{{ url_for('static', filename='image/cart.jpg') }}" alt="cart" width="25" />
+      </a>
+    </div>
+  </div>
+</header>
+
+    <div class="login-wrapper">
+      <div class="image-section">
+        <img src="{{ url_for('static', filename='image/12.jpg') }}" alt="Beauty Image" />
+      </div>
+      <div class="form-container">
+        <h2>Welcome Back</h2>
+
+        <!-- Error message box -->
+{% if error %}
+<div class="error-msg">{{ error }}</div>
+{% endif %}
+        <form action="{{ url_for('login') }}" method="POST" id="loginForm">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <label for="email">Email:</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+          />
+
+          <label for="password">Password:</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+
+          <button type="submit">Login</button>
+          <p class="text">
+            Don't have an account?
+            <a href="{{ url_for('signup') }}">Sign Up</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+   
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-box">
+          <a href="{{ url_for('home') }}" class="brand-logo">
+            <img
+              src="{{ url_for('static', filename='image/lo.jpg') }}"
+              alt="ROSE VITAL Logo"
+              class="logo-img"
+            />
+            ROSE VITAL</a
+          ><br />
+          <p>
+            Premium beauty and skincare products designed to enhance your
+            natural glow.
+          </p>
+        </div>
+        <div class="footer-box">
+          <h3>Categories</h3>
+          <p>Makeup</p>
+          <p>Skincare</p>
+          <p>Hair</p>
+          <p>Suncare</p>
+        </div>
+        <div class="footer-box">
+          <h3>Why Choose Us</h3>
+          <p>✔ Cruelty-Free Products</p>
+          <p>✔ Dermatologist Tested</p>
+          <p>✔ Quality Assured</p>
+        </div>
+        <div class="footer-box">
+          <h3>Contact</h3>
+          <p>Email: support@rosevital.com</p>
+          <p>Phone: +977-9800000000</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 ROSE VITAL. Project Website.</div>
+    </footer>
+
+    <script
+      src="{{ url_for('static', filename='js/script.js') }}"
+      defer
+    ></script>
+  </body>
+</html>
